@@ -13,6 +13,7 @@ public class BatchRepositoryTest {
     @BeforeEach
     public void setUp() {
         batchRepository = new BatchRepositoryImpl();
+        batchRepository.deleteAll();
     }
 
 

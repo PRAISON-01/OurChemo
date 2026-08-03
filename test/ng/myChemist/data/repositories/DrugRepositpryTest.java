@@ -1,14 +1,22 @@
 package ng.myChemist.data.repositories;
 
 import ng.myChemist.data.models.Drug;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class DrugRepositpryTest {
+
+    private DrugRepository drugRepository;
+
+    @BeforeEach
+    public void setUp() {
+        drugRepository = new DrugRepositoryImpl();
+        drugRepository.deleteAll();
+    }
     @Test
     public void newDrugRepositoryCanSavedrug() {
-        DrugRepository drugRepository = new DrugRepositoryImpl();
         Drug drug = new Drug();
 
         assertEquals(drug, drugRepository.save(drug));
@@ -18,7 +26,6 @@ public class DrugRepositpryTest {
 
     @Test
     public void newRepoShouldBeAbleToSaveNewUser_CountIsOne() {
-        DrugRepository drugRepository = new DrugRepositoryImpl();
         Drug drug = new Drug();
 
         drugRepository.save(drug);
@@ -27,7 +34,6 @@ public class DrugRepositpryTest {
 
     @Test
     public void newUserRepo_FindUserByID_returns_User_countIs1() {
-        DrugRepository drugRepository = new DrugRepositoryImpl();
         Drug drug = new Drug();
         drugRepository.save(drug);
         assertEquals(1, drugRepository.count());
@@ -85,7 +91,6 @@ public class DrugRepositpryTest {
 
     @Test
     public void saveTwoUsers_deleteByID_findUserReturnsNull() {
-        DrugRepository drugRepository = new DrugRepositoryImpl();
         Drug drug = new Drug();
         drugRepository.save(drug);
         assertEquals(1, drugRepository.count());

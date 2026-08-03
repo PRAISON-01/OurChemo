@@ -13,42 +13,45 @@ public class DrugRepositoryImpl implements DrugRepository{
 
     @Override
     public Drug save(Drug drug) {
-        if(drug.getDrugID() == 0) {
-            drug.setDrugID(++count);
-            drugsList.add(drug);
-        }
-        else{
-            for(int counter = 0; counter < drugsList.size(); counter++) {
-                if(drugsList.get(counter).getDrugID() == drug.getDrugID()) {
-                    drugsList.set(counter, drug);
-                    break;
-                }
-            }
-        }
+        if(isNew(drug)) saveNew(drug);
+        else updateDrug(drug);
+//        if(drug.getDrugID() == 0) {
+//            drug.setDrugID(++count);
+//            drugsList.add(drug);
+//        }
+//        else{
+//            for(int counter = 0; counter < drugsList.size(); counter++) {
+//                if(drugsList.get(counter).getDrugID() == drug.getDrugID()) {
+//                    drugsList.set(counter, drug);
+//                    break;
+//                }
+//            }
+//        }
+//        return drug;
         return drug;
     }
 
-//    private void updateDrug(Drug drug) {
-//        deleteById(drug.getId());
-//        drugsList.add(drug);
-//    }
+    private void updateDrug(Drug drug) {
+        deleteById(drug.getDrugID());
+        drugsList.add(drug);
+    }
 
-//    private void saveNew(Drug drug) {
-//        drug.setId(++count);
-//        drugsList.add(drug);
-//    }
+    private void saveNew(Drug drug) {
+        drug.setDrugID(++count);
+        drugsList.add(drug);
+    }
 
-//    private boolean isNew(Drug drug) {
-//        if (drug.getId() == 0) {
-//            return true;
-//        }
-//        return false;
-//    }
+    private boolean isNew(Drug drug) {
+        if (drug.getDrugID() == 0) {
+            return true;
+        }
+        return false;
+    }
 
 
     @Override
     public void deleteById(long id) {
-        Drug drugToDelete = findById( id);
+        Drug drugToDelete = findById(id);
         delete(drugToDelete);
     }
 
@@ -78,16 +81,15 @@ public class DrugRepositoryImpl implements DrugRepository{
         return null;
     }
 
-    public Drug findDrugName(String drugName) {
-        for(var drug : drugsList) if(drug.getDrugName().equalsIgnoreCase(drugName)) return drug;
-        return null;
-    }
 
     public Drug findByNameAndBrand(String drugName, String drugBrand) {
+//        System.out.println("Hola papa");
         for(var drug : drugsList){
+//            System.out.println(drug);
             boolean foundDrug = drug.getDrugName().equalsIgnoreCase(drugName) && drug.getBrand().equalsIgnoreCase(drugBrand);
             if(foundDrug) return drug;
         }
         return null;
     }
+
 }

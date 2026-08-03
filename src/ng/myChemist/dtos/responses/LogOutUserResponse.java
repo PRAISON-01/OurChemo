@@ -1,4 +1,4 @@
-package ng.myChemist.DTOs.responses;
+package ng.myChemist.dtos.responses;
 
 public class LogOutUserResponse {
     private String userName;

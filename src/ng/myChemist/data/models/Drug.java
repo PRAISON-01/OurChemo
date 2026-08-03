@@ -3,30 +3,31 @@ package ng.myChemist.data.models;
 
 import java.time.LocalDate;
 import java.math.BigDecimal;
+import java.time.Year;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Drug {
     private String drugName;
     private String brand;
-    private LocalDate expiryDate;
+    private YearMonth expiryDate;
     private BigDecimal price;
     private long DrugID;
     private String description;
     private int quantity;
     private List<Batch> batches = new ArrayList<>();
-    private BigDecimal sellingPrice;
 
     public long getDrugID() {
         return DrugID;
     }
 
-    public BigDecimal getPrice() {
-        return price;
+    public void setDrugID(long DrugID) {
+        this.DrugID = DrugID;
     }
 
-    public void setDrugID(long drugID) {
-        DrugID = drugID;
+    public BigDecimal getPrice() {
+        return price;
     }
 
     public List<Batch> getBatches() {
@@ -39,14 +40,6 @@ public class Drug {
 
     public void addBatch(Batch batch) {
         this.batches.add(batch);
-    }
-
-    public BigDecimal getSellingPrice() {
-        return sellingPrice;
-    }
-
-    public void setSellingPrice(BigDecimal sellingPrice) {
-        this.sellingPrice = sellingPrice;
     }
 
     public int getQuantity() {
@@ -73,11 +66,11 @@ public class Drug {
         this.brand = brand;
     }
 
-    public LocalDate getExpiryDate() {
+    public YearMonth getExpiryDate() {
         return expiryDate;
     }
 
-    public void setExpiryDate(LocalDate expiryDate) {
+    public void setExpiryDate(YearMonth expiryDate) {
         this.expiryDate = expiryDate;
     }
 
@@ -94,7 +87,23 @@ public class Drug {
         this.description = description;
     }
 
+    public int getBatchCount() {
+        return batches.size();
+    }
 
+    @Override
+    public String toString() {
+        return "Drug{" +
+                "drugName='" + drugName + '\'' +
+                ", brand='" + brand + '\'' +
+                ", expiryDate=" + expiryDate +
+                ", price=" + price +
+                ", DrugID=" + DrugID +
+                ", description='" + description + '\'' +
+                ", quantity=" + quantity +
+                ", batches=" + batches +
+                '}';
+    }
 }
 
 

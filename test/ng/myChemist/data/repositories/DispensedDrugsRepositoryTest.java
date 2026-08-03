@@ -12,6 +12,7 @@ public class DispensedDrugsRepositoryTest {
     @BeforeEach
     public void setUp() {
         dispensedDrugsRepository = new DispensedDrugsRepositoryImpl();
+        dispensedDrugsRepository.deleteAll();
     }
 
     @Test
@@ -23,11 +24,11 @@ public class DispensedDrugsRepositoryTest {
 
     @Test
     public void newDispensedDrugsRepo_FindDispensedDrugsByID_returns_DispensedDrugs() {
-        DispensedDrugs user = new DispensedDrugs();
-        dispensedDrugsRepository.save(user);
+        DispensedDrugs dispensedDrugs = new DispensedDrugs();
+        dispensedDrugs = dispensedDrugsRepository.save(dispensedDrugs);
         assertEquals(1, dispensedDrugsRepository.count());
 
-        assertEquals(user, dispensedDrugsRepository.findById(1));
+        assertEquals(dispensedDrugs, dispensedDrugsRepository.findById(dispensedDrugs.getDrugID()));
     }
 
 

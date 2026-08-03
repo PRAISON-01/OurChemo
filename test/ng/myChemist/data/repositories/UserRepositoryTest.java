@@ -13,6 +13,7 @@ public class UserRepositoryTest {
     @BeforeEach
     public void setUp() {
     userRepository = new UserRepositoryImpl();
+    userRepository.deleteAll();
     }
 
 //    @AfterEach
@@ -29,25 +30,26 @@ public class UserRepositoryTest {
     public void newUserRepo_FindUserByID_returns_User() {
         UserRepository userRepository = new UserRepositoryImpl();
         User user = new User();
-        userRepository.save(user);
+        user = userRepository.save(user);
         assertEquals(1, userRepository.count());
 
-        assertEquals(user, userRepository.findById(1));
+        assertEquals(user, userRepository.findById(user.getId()));
     }
 
 
     @Test
     public void updateUser_findUserByid_returns_updatedUser() {
         User user = new User();
-        userRepository.save(user);
+        user = userRepository.save(user);
         assertEquals(1, userRepository.count());
 
         User userTwo = new User();
-        userRepository.save(userTwo);
+       userTwo = userRepository.save(userTwo);
         assertEquals(2, userRepository.count());
 
         userRepository.save(user);
-        assertEquals(user, userRepository.findById(1));
+        assertEquals(user, userRepository.findById(user.getId()));
+        assertEquals(userTwo, userRepository.findById(userTwo.getId()));
         assertEquals(2, userRepository.count());
     }
 

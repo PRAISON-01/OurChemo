@@ -1,6 +1,6 @@
-package ng.myChemist.DTOs.responses;
+package ng.myChemist.dtos.requests;
 
-public class LoginUserResponse {
+public class LogOutUserRequest {
     private String userName;
 
     public String getUserName() {

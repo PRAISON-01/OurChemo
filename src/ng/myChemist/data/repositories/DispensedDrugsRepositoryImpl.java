@@ -7,7 +7,7 @@ import java.util.List;
 
 public class DispensedDrugsRepositoryImpl implements DispensedDrugsRepository{
     private static List<DispensedDrugs> dispensedDrugList = new ArrayList<>();
-    private static int count;
+    private static long count;
     @Override
     public DispensedDrugs save(DispensedDrugs dispensedDrugs) {
         if(isNew(dispensedDrugs))
@@ -18,8 +18,7 @@ public class DispensedDrugsRepositoryImpl implements DispensedDrugsRepository{
 
     private void updateDispensedDrug(DispensedDrugs dispensedDrugs) {
         deleteById(dispensedDrugs.getDrugID());
-        dispensedDrugList
-                .add(dispensedDrugs);
+        dispensedDrugList.add(dispensedDrugs);
     }
 
     private void saveNew(DispensedDrugs dispensedDrugs) {
@@ -63,9 +62,17 @@ public class DispensedDrugsRepositoryImpl implements DispensedDrugsRepository{
 
     @Override
     public void deleteById(long id) {
-        DispensedDrugs dispensedDrugs =dispensedDrugList.get((int) id);
+       DispensedDrugs dispensedDrugs = null;
+       for(var savedDispensedDrugs : dispensedDrugList) {
+           if(savedDispensedDrugs.getDrugID() == id){
+                dispensedDrugs = savedDispensedDrugs;
+                break;
+           }
+       }
 
-        dispensedDrugList.remove(dispensedDrugs);
+       if(dispensedDrugs != null) {
+           dispensedDrugList.remove(dispensedDrugs);
+       }
     }
 
 }

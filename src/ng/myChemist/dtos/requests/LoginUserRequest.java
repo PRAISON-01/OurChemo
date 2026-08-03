@@ -1,4 +1,4 @@
-package ng.myChemist.DTOs.requests;
+package ng.myChemist.dtos.requests;
 
 public class LoginUserRequest {
     private String password;
